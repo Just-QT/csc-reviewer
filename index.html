@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSC Reviewer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>CSC Reviewer</h1>
+      <p>Practice for the Civil Service Exam. Pick a topic, answer, and learn from every item.</p>
+    </header>
+
+    <!-- Setup -->
+    <section id="setup" class="panel">
+      <label for="category">Topic</label>
+      <select id="category"><option value="all">All topics</option></select>
+
+      <label for="count">Number of questions</label>
+      <select id="count">
+        <option value="10">10</option>
+        <option value="20">20</option>
+        <option value="all">All available</option>
+      </select>
+
+      <button id="start" class="primary">Start reviewing</button>
+    </section>
+
+    <!-- Quiz -->
+    <section id="quiz" class="panel hidden">
+      <div class="meta">
+        <span id="progress"></span>
+        <span id="topic"></span>
+      </div>
+      <div class="bar"><div id="barfill"></div></div>
+      <h2 id="question"></h2>
+      <div id="choices"></div>
+      <div id="feedback" aria-live="polite"></div>
+      <button id="next" class="primary hidden">Next question</button>
+    </section>
+
+    <!-- Result -->
+    <section id="result" class="panel hidden">
+      <h2 id="score"></h2>
+      <p id="scoremsg"></p>
+      <div class="actions">
+        <button id="again" class="primary">Try again</button>
+        <button id="retry-missed" class="secondary hidden">Retry missed only</button>
+        <button id="home" class="secondary">Change topic</button>
+      </div>
+      <div id="missed"></div>
+    </section>
+  </main>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
